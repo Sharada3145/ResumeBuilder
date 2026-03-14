@@ -32,29 +32,35 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Profile and job description required' }, { status: 400 })
   }
 
-  const prompt = `You are an expert resume writer. Create a professional, well-formatted resume based on the candidate's profile and the job description provided. The resume should be tailored to highlight skills and experiences that match the job requirements.
+  const prompt = `Create a professional resume for: ${profile.name || 'Candidate'}
 
-**Candidate Profile:**
-- Name: ${profile.name || 'N/A'}
-- Email: ${profile.email || 'N/A'}
-- Skills: ${profile.skills || 'N/A'}
-- Projects: ${profile.projects || 'N/A'}
+Profile: ${profile.skills || 'Skills not provided'}, ${profile.projects || 'Projects not provided'}
 
-**Job Description:**
-${jobDescription}
+Job: ${jobDescription}
 
-**Instructions:**
-1. Analyze the job description to identify key requirements, skills, and qualifications needed.
-2. Structure the resume professionally with clear sections: Contact Information, Professional Summary, Skills, Experience/Projects, Education (if applicable).
-3. Tailor the content to emphasize how the candidate's skills and experience align with the job requirements.
-4. Use bullet points for skills and experience.
-5. Keep the resume concise but comprehensive (aim for 1 page worth of content).
-6. Use professional language and quantify achievements where possible.
-7. Format the resume with proper spacing and clear section headers.
-8. Highlight transferable skills and relevant experience that match the job.
+Format as:
+# NAME
+**Role**
+Email | Location
 
-**Output Format:**
-Generate the resume in a clean, readable text format with proper alignment and structure.`
+## Professional Summary
+[2-3 sentences about experience]
+
+## Skills
+- **Languages:** Java, Python, etc.
+- **Web:** HTML, CSS, React
+- **Tools:** Git, VS Code
+
+## Projects
+### Project Name
+- Description bullet
+- Technologies used
+- Impact
+
+## Education
+Degree details
+
+Keep it concise, professional, and well-formatted.`
 
   try {
     const completion = await openai.chat.completions.create({
